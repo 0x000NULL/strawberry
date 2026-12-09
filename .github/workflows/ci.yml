@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  android:
+    name: gba-ffi check (aarch64-linux-android)
+    # GitHub-hosted only: this repository is public and never uses self-hosted runners.
+    # Keeps gba-ffi buildable for the Android app. An rlib check needs no NDK linker.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: aarch64-linux-android
+      - run: cargo check --locked -p gba-ffi --target aarch64-linux-android

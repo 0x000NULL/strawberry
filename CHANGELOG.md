@@ -7,7 +7,7 @@ work unchanged.
 - Built on fruit-basket v0.5.0. The library re-reads each game once after updating.
 - **`gba-ffi`**, a new workspace crate: Strawberry's core behind the Fruit Basket iOS C ABI v1
   (`fb_gba_*`, contract in `fruit-basket-ios/docs/CORE-ABI.md`). The iOS app's `fbcore` staticlib
-  pins it by git rev (10de245). It is an rlib that depends on gba-core alone, and the desktop player
+  pins it by git rev (62d08f2). It is an rlib that depends on gba-core alone, and the desktop player
   doesn't use it. The release archives don't change.
 
 ## v1.7.0 — 2026-10-04
@@ -92,7 +92,7 @@ and the library index are byte-identical to v1.3.0 (pinned by `gba-frontend/src/
   text brought up to v1.2.0.
 - The settings file's header comment names Strawberry (it still said Advance).
 - Release workflow: `actions/checkout` v7, `upload-artifact` v7, `download-artifact` v8 and
-  `action-gh-release` v3, all on the Node 24 runtime the self-hosted runners already provide.
+  `action-gh-release` v3, all on the Node 24 runtime.
 
 ## v1.3.0 — 2026-10-02
 
@@ -121,8 +121,7 @@ sprite, Fruit Basket No. 2).
   and alignment figures (`tools/audio-ref/report.md`); `scripts/compare-wav.py` now uses the
   same analysis. `gba-test --mute-channels MASK` silences PSG or FIFO channels in a capture.
 - Finding, no change: our FIFO and PSG levels follow GBATEK's stated maxima; mGBA 0.10.5 mixes
-  about 3 dB lower overall and its PSG another 3.5 dB lower relative to FIFO (PROGRESS.md
-  "Reference audio comparison").
+  about 3 dB lower overall and its PSG another 3.5 dB lower relative to FIFO.
 
 ## v1.1.0 — 2026-10-01
 
@@ -169,5 +168,5 @@ BIOS file is needed.
 - The BIOS sound driver (SWI 1A–1E, 2A) is not emulated: six titles that rely on it play without
   music. A BIOS dump restores it. (Fixed in the next release.)
 - Hello Kitty Collection: Miracle Fashion Maker and both Tennis no Ouji-sama 2004 titles do not
-  boot (details in PROGRESS.md).
+  boot.
 - Gamepad buttons cannot be rebound yet (keyboard can).

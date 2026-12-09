@@ -72,7 +72,7 @@ slot being overwritten and master-volume scaling. `jumplist.rs` serves the trap 
 command byte, return via lr, `flags == 0` ends the track), 30-35 the helpers; `player.rs` holds
 the `MusicPlayerInfo`/`MusicPlayerTrack` offsets. All driver state lives in the game's work area
 (pointer at 0x03007FF0), so savestates and the game see one picture. The design choices that
-have no hardware reference are listed in PROGRESS.md's fix log.
+have no hardware reference are marked as such in `bios/sound/`.
 
 ## Scheduler and main loop
 `Scheduler { now, heap }` with `Event { HBlank, LineEnd, TimerOverflow(n), DmaStart(n), ApuSample,
@@ -290,7 +290,7 @@ The BIOS-region PC traps (0x18, 0x138, 0x140, 0x150, 0x200+4i) are listed under 
 contract. Reference audio: `scripts/build-mgba.ps1` builds `tools/mgba-wav.exe` (libmgba, public
 core API only) and `scripts/compare-audio.py` records a title set with it and with `gba-test
 --pcm` (full, PSG-only, FIFO-only via `--mute-channels`), then reports alignment, correlation and
-per-component gain fits; findings live in PROGRESS.md.
+per-component gain fits.
 
 Bench capture (the developer "Bench" view: per-layer pictures, channel levels, scanline event log,
 layer/channel mutes) follows an ownership rule. The PPU and APU cannot reach `DebugHooks`

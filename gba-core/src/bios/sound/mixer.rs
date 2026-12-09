@@ -6,8 +6,7 @@
 //! per frame down to `su`, where it holds); OR-ing 40h releases it (multiplied by `re`/256 per
 //! frame until zero, then the channel stops); `fr` is the playback rate in Hz as computed by
 //! MidiKey2Freq; `WaveData` is signed 8-bit with an optional forward loop. The output scaling,
-//! the reverb mix and the pseudo-echo phase are design choices of this implementation and are
-//! documented as such in PROGRESS.md.
+//! the reverb mix and the pseudo-echo phase are design choices of this implementation.
 
 use super::area::{chan, info, status, wave};
 use crate::bus::{Access, Bus, MemoryBus};

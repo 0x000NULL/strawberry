@@ -5,7 +5,7 @@ the fruit-basket split it lives in that repo as `basket-ui/tokens.json`, beside 
 checks, together with `pencil-ring.svg` and the fonts); this file
 explains the rules behind them. When a mockup and this file disagree, this file wins. When either
 one disagrees with how the emulator actually behaves, the emulator wins: change the design, not the
-behaviour, and note it in `PROGRESS.md`.
+behaviour, and note it in the commit.
 
 ## The idea
 

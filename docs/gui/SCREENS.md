@@ -137,7 +137,7 @@ spread). Tabs in the head: `Controls · Screen & sound`, `System`, `Saves`. A/S 
   (Esc cancels). A key that is already used elsewhere is swapped, and both keycaps flash once.
   Gamepad layout `input::GAMEPAD_MAP` (**exists**) is shown on a second spread or a toggle.
   (Built 2026-10-02 as a second keycap beside each keyboard keycap instead, rebound the same way
-  by pressing a pad button; narrow pages stack the pair. Logged in PROGRESS.md.)
+  by pressing a pad button; narrow pages stack the pair.)
 - "Emulator keys" with dotted leaders: Fast-forward (hold) Tab, Save state F1, Pause P, Load state
   F3, Advance one frame N, Write .sav now F5, Screenshot F11, Bench F12. Source:
   `debug_ui::HOTKEYS` (**exists**) plus F12 (**new**). IO dump F10 stays but is listed only in Bench.
@@ -194,7 +194,7 @@ mode, and four lines of disassembly around PC with the current line marked by a 
 
 **Gate for this screen.** Everything in `cargo test --workspace` still passes with the hooks off;
 golden hashes in `tests/golden.toml` and `tests/compat.toml` unchanged; `--bench 1200` on KH within
-2 % of the speed before the change (record both numbers in `PROGRESS.md`).
+2 % of the speed before the change (record both numbers in the commit message).
 
 ---
 

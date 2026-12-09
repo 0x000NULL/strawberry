@@ -75,7 +75,7 @@ frames = 400
 # suite.gba is built from tools/tests/suite by scripts/fetch-tests.ps1 (devkitpro/devkitarm Docker image).
 # One entry per menu item; the input script navigates DOWN x N then A. `expect` is the hardware-verified
 # pass count we currently reach: a full pass where the suite is deterministic (shifter, carry, multiply
-# long, BIOS math), otherwise a regression floor that is raised as fixes land (see PROGRESS.md).
+# long, BIOS math), otherwise a regression floor that is raised as fixes land.
 
 [[rom]]
 path = "suite/suite.gba"

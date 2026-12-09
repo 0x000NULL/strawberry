@@ -81,7 +81,7 @@ impl Bus {
                 // the end of this "instruction"). That would leave 3 idle cycles; the hardware-
                 // recorded mgba-suite "Timer count-up tests" (all 936 rows, with
                 // INTR_WAIT_EXIT_CYCLES) are matched only with 2, so the ALU cycle of the `subs`
-                // is taken to overlap the ldmfd's internal cycle (fitted, see PROGRESS.md).
+                // is taken to overlap the ldmfd's internal cycle (fitted).
                 self.idle(2);
                 if std::mem::take(&mut self.bios.halt_exit) {
                     self.idle(HALT_EXIT_CYCLES);

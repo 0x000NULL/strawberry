@@ -16,8 +16,7 @@ under scripted headless runs pinned in `tests/compat.toml`. A sweep of a 1,543-t
 (`docs/library-compat.md`) boots 1,528 to a moving picture with sound; the rest are menus the
 sweep does not answer and three open bugs. The BIOS sound driver (the m4a mixer and its
 track-command routines) is emulated, so no BIOS image is needed for music. The mgba test suite scores Timing
-2020/2020, Memory 1552/1552, DMA 1244/1244 and Timer count-up 936/936. See `PROGRESS.md` for the
-exact state of every subsystem.
+2020/2020, Memory 1552/1552, DMA 1244/1244 and Timer count-up 936/936.
 
 ## Download
 
@@ -171,3 +170,9 @@ menu) for the Fruit Basket launcher's couch mode. Cartridges with a real-time cl
 Ruby, Sapphire and Emerald, Rockman EXE 4.5, Boktai and others) read the computer's clock, and
 the Boktai solar sensor takes its light from a 0-10 sun level. Still open: the three boot bugs listed in
 `docs/library-compat.md`.
+
+## Licence
+
+MIT licensed (see `LICENSE`). The Fruit Basket and Strawberry names, marks and icons are not
+covered by the MIT License; see `NOTICE`. `CONTRIBUTING.md` covers building, testing and the
+project's rules.

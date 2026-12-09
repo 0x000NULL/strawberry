@@ -12,3 +12,5 @@
 !docs/**/*.png
 .env
 __pycache__/
+# GBATEK excerpts: scripts/fetch-tests.ps1 regenerates them (scripts/gbatek-split.py)
+docs/gbatek/
