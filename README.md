@@ -5,6 +5,16 @@
 
 # Strawberry
 
+Strawberry is a Game Boy Advance emulator for Windows, macOS and Linux, part of Fruit Basket: 14 console emulators and one launcher; no BIOS file needed.
+
+<img src="docs/media/hero.gif" alt="Strawberry running Mario Kart: Super Circuit" width="480">
+
+[![Download the Fruit Basket launcher](https://img.shields.io/badge/download-Fruit%20Basket%20launcher-c0392b)](https://projects.ethanaldrich.net/fruit-basket/launcher/)
+
+Or download Strawberry alone: https://projects.ethanaldrich.net/fruit-basket/strawberry/ · Compatibility list: https://projects.ethanaldrich.net/fruit-basket/strawberry/compat.txt.html
+
+Formerly gbaemu.
+
 Strawberry is a from-scratch Game Boy Advance emulator in Rust: ARM7TDMI interpreter, PPU, APU,
 DMA, timers, cartridge backup memory and a high-level-emulated BIOS, with a pure-Rust desktop
 player and a headless test harness. Built against the GBATEK hardware documentation.
