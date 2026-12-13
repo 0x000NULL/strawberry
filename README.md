@@ -5,7 +5,7 @@
 
 # Strawberry
 
-Strawberry is a Game Boy Advance emulator for Windows, macOS and Linux, part of Fruit Basket: 14 console emulators and one launcher; no BIOS file needed.
+Strawberry is a Game Boy Advance emulator for Windows, macOS and Linux, part of Fruit Basket: 15 console emulators and one launcher; no BIOS file needed.
 
 <img src="docs/media/hero.gif" alt="Strawberry running Mario Kart: Super Circuit" width="480">
 
