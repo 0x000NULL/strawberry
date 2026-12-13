@@ -9,7 +9,7 @@ Strawberry is a Game Boy Advance emulator for Windows, macOS and Linux, part of 
 
 <img src="docs/media/hero.gif" alt="Strawberry running Mario Kart: Super Circuit" width="480">
 
-[![Download the Fruit Basket launcher](https://img.shields.io/badge/download-Fruit%20Basket%20launcher-c0392b)](https://projects.ethanaldrich.net/fruit-basket/launcher/)
+[![Download the Fruit Basket launcher](https://img.shields.io/badge/download-Fruit%20Basket%20launcher-c0392b)](https://projects.ethanaldrich.net/fruit-basket/launcher/) [![Latest release](https://img.shields.io/github/v/release/0x000NULL/strawberry?label=release)](https://github.com/0x000NULL/strawberry/releases/latest) [![GitHub downloads](https://img.shields.io/github/downloads/0x000NULL/strawberry/total?label=GitHub%20downloads)](https://github.com/0x000NULL/strawberry/releases) [![License: MIT](https://img.shields.io/github/license/0x000NULL/strawberry)](LICENSE)
 
 Or download Strawberry alone: https://projects.ethanaldrich.net/fruit-basket/strawberry/ · Compatibility list: https://projects.ethanaldrich.net/fruit-basket/strawberry/compat.txt.html
 
