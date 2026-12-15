@@ -1,29 +1,29 @@
 # Contributing to Strawberry
 
-Strawberry is a from-scratch Game Boy Advance emulator in Rust, Fruit Basket No. 2. Its first
-success criterion (met) was to boot and play Kingdom Hearts: Chain of Memories (USA), then the
-Zelda titles and Initial D. `docs/ARCHITECTURE.md` is the design contract, `docs/library-compat.md`
-the per-title compatibility list, and `docs/gui/` the GUI design package (DESIGN.md wins over the
-mockups; the emulator's behaviour wins over both). `README.md` is the user-facing overview.
+Strawberry is a from-scratch Game Boy Advance emulator in Rust, Fruit Basket No. 2. The first goal
+(met) was to boot and play Kingdom Hearts: Chain of Memories (USA), then the Zelda titles and
+Initial D. `docs/ARCHITECTURE.md` is the design contract, `docs/library-compat.md` the per-title
+compatibility list, and `docs/gui/` the GUI design package (DESIGN.md wins over the mockups, and
+the emulator's behaviour wins over both). `README.md` is the user-facing overview.
 
 ## Ground rules
 
-- **GBATEK is the specification** (https://problemkaputt.de/gbatek.htm; `scripts/fetch-tests.ps1`
+- GBATEK is the specification (https://problemkaputt.de/gbatek.htm; `scripts/fetch-tests.ps1`
   downloads it and splits the GBA chapters into `docs/gbatek/*.md`, which stay out of git). Read
   the relevant chapter before touching a subsystem. Never guess register semantics or timing.
-- **Gates are gates.** A milestone is done only when its gate passes headless through
-  `cargo test`. Never weaken, skip or special-case a test to pass it. Goldens in
-  `tests/golden.toml` and `tests/compat.toml` are re-pinned only after reviewing the `--png`.
-- **ROMs and BIOS images are never committed.** `Games/` and `tools/` are gitignored. Paths come
-  from the environment: `GBA_ROM`, `GBA_BIOS`, `GBA_TESTS_DIR` (see `.env.example`).
-- **No BIOS image is needed.** HLE is the boot path; LLE runs if `GBA_BIOS` is set.
-- **Interpreter only.** Correctness first.
-- **The shared frontend crates are not vendored.** Changes to `basket-ui`/`basket-app` happen in
-  the fruit-basket repository (below).
-- **Branding.** The Strawberry mark lives in `docs/branding/` (README.txt is the designer's note);
+- A milestone is done only when its gate passes headless through `cargo test`. Don't weaken, skip
+  or special-case a test to pass it. Goldens in `tests/golden.toml` and `tests/compat.toml` are
+  re-pinned only after reviewing the `--png`.
+- ROMs and BIOS images are never committed. `Games/` and `tools/` are gitignored. Paths come from
+  the environment: `GBA_ROM`, `GBA_BIOS`, `GBA_TESTS_DIR` (see `.env.example`).
+- No BIOS image is needed. HLE is the boot path, and LLE runs if `GBA_BIOS` is set.
+- Strawberry is interpreter only. Correctness comes first.
+- The shared frontend crates are not vendored. Changes to `basket-ui`/`basket-app` happen in the
+  fruit-basket repository (below).
+- The Strawberry mark lives in `docs/branding/` (README.txt is the designer's note), and
   `gba-frontend/src/brand.rs` parses its SVG. The names and marks are not MIT-licensed (see
   `NOTICE`).
-- **Commits** are signed.
+- Commits are signed.
 
 ## Layout
 
@@ -121,8 +121,8 @@ lives in `%APPDATA%\strawberry\settings.toml`, the library index and title captu
 
 ## Releasing
 
-**The full gate is local.** `ci.yml` only checks gba-ffi for aarch64-linux-android and
-`release.yml` runs only the unit tests, so before a release commit run, from the repo root:
+The full gate only runs locally. `ci.yml` only checks gba-ffi for aarch64-linux-android and
+`release.yml` runs only the unit tests, so before a release commit, run this from the repo root:
 
 ```powershell
 $env:GBA_TESTS_DIR = "$PWD\tools\tests"; $env:GBA_TESTS_REQUIRED = 1
@@ -166,11 +166,11 @@ gcc, static, no dependencies) for headless audio captures: `tools/mgba-wav.exe r
 sound driver SWIs, so the six BIOS-driver titles are silent there; compare ROM-mixer titles only.
 `tools/mgba-ref.exe` (same build) steps libmgba through its public API for traces and state, so
 trace diffing works on Windows (`scripts/compare-trace.py`); it takes `.gba` files, not zips, and
-`frame mask` schedules (`compare-trace.py`'s `schedule_from_toml` converts a script).
-**mGBA is not a timing reference**: it scores 1768/2020 on the Timing rows, 639/936 on Timer
-count-up and 3/12 on Misc edge where Strawberry passes 2020, 936 and 6. Use it for pictures,
-control flow and state, not for cycle counts. Rule for the capture tools: read only mGBA's
-`include/`, CMake files and `src/platform/`, never `src/gba/`.
+`frame mask` schedules (`compare-trace.py`'s `schedule_from_toml` converts a script). mGBA is not a
+timing reference: it scores 1768/2020 on the Timing rows, 639/936 on Timer count-up and 3/12 on
+Misc edge where Strawberry passes 2020, 936 and 6. Use it for pictures, control flow and state, not
+for cycle counts. Rule for the capture tools: read only mGBA's `include/`, CMake files and
+`src/platform/`, never `src/gba/`.
 
 ## CI
 
