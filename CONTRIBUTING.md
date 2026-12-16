@@ -1,16 +1,17 @@
 # Contributing to Strawberry
 
-Strawberry is a from-scratch Game Boy Advance emulator in Rust, Fruit Basket No. 2. The first goal
-(met) was to boot and play Kingdom Hearts: Chain of Memories (USA), then the Zelda titles and
-Initial D. `docs/ARCHITECTURE.md` is the design contract, `docs/library-compat.md` the per-title
-compatibility list, and `docs/gui/` the GUI design package (DESIGN.md wins over the mockups, and
-the emulator's behaviour wins over both). `README.md` is the user-facing overview.
+Strawberry is a from-scratch Game Boy Advance emulator in Rust. It's Fruit Basket No. 2. The first
+goal was to boot and play Kingdom Hearts: Chain of Memories (USA). After that came the Zelda titles
+and Initial D. That goal is met. `docs/ARCHITECTURE.md` is the design contract.
+`docs/library-compat.md` is the per-title compatibility list. `docs/gui/` is the GUI design package.
+DESIGN.md wins over the mockups, and the emulator's behaviour wins over both. `README.md` is the
+user-facing overview.
 
 ## Ground rules
 
-- GBATEK is the specification (https://problemkaputt.de/gbatek.htm; `scripts/fetch-tests.ps1`
-  downloads it and splits the GBA chapters into `docs/gbatek/*.md`, which stay out of git). Read
-  the relevant chapter before touching a subsystem. Never guess register semantics or timing.
+- GBATEK is the specification (https://problemkaputt.de/gbatek.htm). `scripts/fetch-tests.ps1`
+  downloads it and splits the GBA chapters into `docs/gbatek/*.md`, which stay out of git. Read the
+  relevant chapter before touching a subsystem. Never guess register semantics or timing.
 - A milestone is done only when its gate passes headless through `cargo test`. Don't weaken, skip
   or special-case a test to pass it. Goldens in `tests/golden.toml` and `tests/compat.toml` are
   re-pinned only after reviewing the `--png`.
@@ -20,7 +21,7 @@ the emulator's behaviour wins over both). `README.md` is the user-facing overvie
 - Strawberry is interpreter only. Correctness comes first.
 - The shared frontend crates are not vendored. Changes to `basket-ui`/`basket-app` happen in the
   fruit-basket repository (below).
-- The Strawberry mark lives in `docs/branding/` (README.txt is the designer's note), and
+- The Strawberry mark lives in `docs/branding/`, and README.txt there is the designer's note.
   `gba-frontend/src/brand.rs` parses its SVG. The names and marks are not MIT-licensed (see
   `NOTICE`).
 - Commits are signed.
@@ -104,25 +105,36 @@ python scripts/triage.py Games --jobs 8                               # library 
 python scripts/triage.py --report tools/triage/triage.csv --doc docs/library-compat.md --notes tools/triage/notes.csv
 ```
 
-Harness exit codes: 0 pass, 1 fail, 2 error. `GBA_TESTS_REQUIRED=1` turns the
-"GBA_TESTS_DIR unset" skip into a failure. Builds from concurrent shells should use their own
-`CARGO_TARGET_DIR` (e.g. `target/integ`) to avoid the cargo lock.
+Harness exit codes: 0 pass, 1 fail, 2 error. `GBA_TESTS_REQUIRED=1` turns the "GBA_TESTS_DIR unset"
+skip into a failure. Give builds from concurrent shells their own `CARGO_TARGET_DIR` (e.g.
+`target/integ`). That avoids the cargo lock.
 
-Frontend keys (defaults, rebindable in Settings): Z=A X=B A=L S=R Enter=Start RShift=Select
-arrows=D-pad; gamepad South=A East=B LB=L RB=R Start Select D-pad/left stick (pad buttons rebind
-too, stored as `[gamepad]`), Guide or Select+Start held 1 s opens the pause menu; Tab
-fast-forward; Esc or P pause menu (resume / save / load / settings / bench / quit; SUN row on
-Boktai carts); = / - sun brighter / dimmer (Boktai); N frame-step; F1/F3 save/load the current
-slot (`<rom stem>.s<N>.state`); F2 save states screen; F5 write `.sav`; F10 IO dump; F11
-screenshot; F12 bench. Menus navigate with the GBA bindings (A confirm, B back, L/R pages,
-D-pad). Hidden `--exit-after N` ends a windowed run and prints timing stats. The settings file
-lives in `%APPDATA%\strawberry\settings.toml`, the library index and title captures in
+Frontend keys (defaults, rebindable in Settings):
+
+- keyboard: Z=A X=B A=L S=R Enter=Start RShift=Select arrows=D-pad
+- gamepad: South=A East=B LB=L RB=R Start Select D-pad/left stick. Pad buttons rebind too, stored as
+  `[gamepad]`.
+- Guide or Select+Start held 1 s opens the pause menu
+- Tab fast-forward
+- Esc or P pause menu (resume / save / load / settings / bench / quit; SUN row on Boktai carts)
+- = / - sun brighter / dimmer (Boktai)
+- N frame-step
+- F1/F3 save/load the current slot (`<rom stem>.s<N>.state`)
+- F2 save states screen
+- F5 write `.sav`
+- F10 IO dump
+- F11 screenshot
+- F12 bench
+
+Menus navigate with the GBA bindings (A confirm, B back, L/R pages, D-pad). Hidden `--exit-after N`
+ends a windowed run and prints timing stats. The settings file lives in
+`%APPDATA%\strawberry\settings.toml`. The library index and title captures are in
 `%LOCALAPPDATA%\strawberry\`.
 
 ## Releasing
 
-The full gate only runs locally. `ci.yml` only checks gba-ffi for aarch64-linux-android and
-`release.yml` runs only the unit tests, so before a release commit, run this from the repo root:
+The full gate only runs locally. `ci.yml` only checks gba-ffi for aarch64-linux-android.
+`release.yml` runs only the unit tests. So before a release commit, run this from the repo root:
 
 ```powershell
 $env:GBA_TESTS_DIR = "$PWD\tools\tests"; $env:GBA_TESTS_REQUIRED = 1
@@ -130,51 +142,66 @@ cargo test --workspace --release                      # unit tests + golden_roms
 cargo clippy --workspace --all-targets --release      # must exit 0 (style warnings exist; add no new ones)
 ```
 
-Bump `[workspace.package] version` in `Cargo.toml`, add the `## vX.Y.Z — date` section to
-`CHANGELOG.md` (it becomes the release body), commit (signed), then
-`git tag -s vX.Y.Z -m "Strawberry X.Y.Z"` and push the tag. `.github/workflows/release.yml` runs
-the unit tests, builds the player with `--profile dist` for Windows x64, Linux x64, macOS x64 and
-arm64, and attaches `strawberry-vX.Y.Z-<os>.{zip,tar.gz}` (binary + README, LICENSE, NOTICE,
-QUICKSTART, CHANGELOG, with a `.sha256` beside each) to the GitHub release. On a matrix failure
-fix the workflow, delete the tag locally and remotely, and push it again.
+Bump `[workspace.package] version` in `Cargo.toml`. Add the `## vX.Y.Z — date` section to
+`CHANGELOG.md`, which becomes the release body. Commit (signed), then
+`git tag -s vX.Y.Z -m "Strawberry X.Y.Z"` and push the tag. `.github/workflows/release.yml` runs the
+unit tests. It builds the player with `--profile dist` for Windows x64, Linux x64, macOS x64 and
+arm64. Then it attaches `strawberry-vX.Y.Z-<os>.{zip,tar.gz}` to the GitHub release. Each has the
+binary + README, LICENSE, NOTICE, QUICKSTART and CHANGELOG, with a `.sha256` beside it. On a matrix
+failure, fix the workflow, delete the tag locally and remotely, and push it again.
 
 ## fruit-basket (the shared frontend crates)
 
 Its docs (https://github.com/0x000NULL/fruit-basket/tree/main/docs) are the reference for shared
-dependency versions (DEPS.md), the launcher contract (LAUNCHER-CONTRACT.md), the ecosystem and its
-release process; read them before a re-pin. To work on both at once, point gba-frontend's three
-basket entries at a local checkout of fruit-basket with `path = ...` (local only, do not commit),
-keep `src/pinned.rs` green, then tag fruit-basket and move gba-frontend's `tag = "..."` to it. A
-pin that moves after a basket change is a regression unless the change was meant to alter pixels
-(then re-pin both apps after reviewing the renders).
+dependency versions (DEPS.md) and the launcher contract (LAUNCHER-CONTRACT.md). They also cover the
+ecosystem and its release process. Read them before a re-pin.
+
+To work on both at once:
+
+1. Point gba-frontend's three basket entries at a local checkout of fruit-basket with `path = ...`.
+   This is local only, so do not commit it.
+2. Keep `src/pinned.rs` green.
+3. Tag fruit-basket and move gba-frontend's `tag = "..."` to it.
+
+A pin that moves after a basket change is a regression, unless the change was meant to alter pixels.
+Then re-pin both apps after reviewing the renders.
 
 ## Working on a subsystem
 
-The code is split by directory (`cpu/`, `ppu/`, `apu/`, `gba-frontend/`, and the integration code:
-`bus/`, `gba.rs`, `sched.rs`, `timing.rs`, `dma.rs`, `timers.rs`, `irq.rs`, `keypad.rs`, `cart/`,
-`bios/`, `cpu/regs.rs`, `gba-test`). The contracts those boundaries rely on are documented at the
-top of each `mod.rs` and in `docs/ARCHITECTURE.md`; keep them intact when changing one side.
-Debugging recipe: reproduce headless with `gba-test`, narrow with `--break`/`--watch`/`--trace`,
-add a unit test that pins the behaviour, then fix.
+The code is split by directory: `cpu/`, `ppu/`, `apu/`, `gba-frontend/`, and the integration code.
+The integration code is `bus/`, `gba.rs`, `sched.rs`, `timing.rs`, `dma.rs`, `timers.rs`, `irq.rs`,
+`keypad.rs`, `cart/`, `bios/`, `cpu/regs.rs` and `gba-test`. The contracts those boundaries rely on
+are documented at the top of each `mod.rs` and in `docs/ARCHITECTURE.md`. Keep them intact when
+changing one side.
+
+To debug:
+
+1. Reproduce it headless with `gba-test`.
+2. Narrow it with `--break`/`--watch`/`--trace`.
+3. Add a unit test that pins the behaviour.
+4. Fix it.
 
 ## Reference emulator
 
-`tools/mgba/mGBA-0.10.5-win64/mGBA.exe` (portable, from `fetch-tests.ps1`) for playing by hand, and
-`tools/mgba-wav.exe` (from `scripts/build-mgba.ps1`: libmgba 0.10.5 built from source with MinGW
-gcc, static, no dependencies) for headless audio captures: `tools/mgba-wav.exe rom.gba out.wav
-<frames> <rate> [inputs.txt]`, driven by `scripts/compare-audio.py`. mGBA's HLE BIOS stubs the
-sound driver SWIs, so the six BIOS-driver titles are silent there; compare ROM-mixer titles only.
-`tools/mgba-ref.exe` (same build) steps libmgba through its public API for traces and state, so
-trace diffing works on Windows (`scripts/compare-trace.py`); it takes `.gba` files, not zips, and
-`frame mask` schedules (`compare-trace.py`'s `schedule_from_toml` converts a script). mGBA is not a
-timing reference: it scores 1768/2020 on the Timing rows, 639/936 on Timer count-up and 3/12 on
-Misc edge where Strawberry passes 2020, 936 and 6. Use it for pictures, control flow and state, not
-for cycle counts. Rule for the capture tools: read only mGBA's `include/`, CMake files and
-`src/platform/`, never `src/gba/`.
+For playing by hand, use `tools/mgba/mGBA-0.10.5-win64/mGBA.exe` (portable, from `fetch-tests.ps1`).
+For headless audio captures, use `tools/mgba-wav.exe`. It comes from `scripts/build-mgba.ps1`:
+libmgba 0.10.5 built from source with MinGW gcc, static, no dependencies. Run it as
+`tools/mgba-wav.exe rom.gba out.wav <frames> <rate> [inputs.txt]`, driven by
+`scripts/compare-audio.py`. mGBA's HLE BIOS stubs the sound driver SWIs, so the six BIOS-driver
+titles are silent there. Compare ROM-mixer titles only.
+
+`tools/mgba-ref.exe` (same build) steps libmgba through its public API for traces and state. So
+trace diffing works on Windows (`scripts/compare-trace.py`). It takes `.gba` files, not zips, and
+`frame mask` schedules. `compare-trace.py`'s `schedule_from_toml` converts a script.
+
+mGBA is not a timing reference. It scores 1768/2020 on the Timing rows, 639/936 on Timer count-up
+and 3/12 on Misc edge. Strawberry passes 2020, 936 and 6 there. Use it for pictures, control flow
+and state, not for cycle counts. Rule for the capture tools: read only mGBA's `include/`, CMake
+files and `src/platform/`, never `src/gba/`.
 
 ## CI
 
 `.github/workflows/ci.yml` runs on GitHub-hosted runners on every push to main and every pull
-request: it checks gba-ffi for aarch64-linux-android. The ROM gates need test data and commercial
-ROMs that CI does not have, so they run locally (above). `release.yml` runs on a `v*` tag (or by
-hand, uploading artifacts only) on GitHub-hosted runners.
+request. It checks gba-ffi for aarch64-linux-android. The ROM gates need test data and commercial
+ROMs that CI does not have. So they run locally (above). `release.yml` runs on GitHub-hosted runners
+on a `v*` tag. You can also run it by hand, which uploads artifacts only.

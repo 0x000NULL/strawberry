@@ -1,20 +1,19 @@
 # Strawberry — quick start
 
-Strawberry is a Game Boy Advance emulator with its own library, pause menu, save-state slots,
-settings and a developer bench. You don't need a BIOS file, because the system functions are
-built in.
+Strawberry is a Game Boy Advance emulator. It has its own library, pause menu, save-state slots,
+settings and a developer bench. You don't need a BIOS file. The system functions are built in.
 
 ## Run it
 
 - Windows: unzip and double-click `strawberry.exe`, or run it from a terminal.
-- macOS: `tar xzf strawberry-*.tar.gz`, then `./strawberry`. The first launch may need *System
-  Settings › Privacy & Security › Open Anyway* because the binary is not notarised. There is no
-  app bundle, so the Dock shows a generic icon.
+- macOS: `tar xzf strawberry-*.tar.gz`, then `./strawberry`. The binary is not notarised. On the
+  first launch you may need *System Settings › Privacy & Security › Open Anyway*. There is no app
+  bundle, so the Dock shows a generic icon.
 - Linux: `tar xzf strawberry-*.tar.gz`, then `./strawberry`. Needs ALSA (`libasound2`) and an X11
   or XWayland display.
 
-If you run it with no arguments, the library opens. Add your game folder in *Settings › System*
-(type or paste the path and press Enter), or start with it on the command line:
+Run it with no arguments and the library opens. Add your game folder in *Settings › System*. Type
+or paste the path and press Enter. Or start with it on the command line:
 
 ```
 strawberry --library "D:\Games\GBA"
@@ -52,29 +51,29 @@ button has a keyboard keycap and a gamepad keycap. Click one and press the new k
 
 ## Clock and sunlight
 
-Games with a clock in the cartridge (Pokémon Ruby, Sapphire and Emerald, Rockman EXE 4.5, the
-Boktai games and a few more) read your computer's local time. A time you set inside such a game
-is remembered in its `.sav`.
+Games with a clock in the cartridge read your computer's local time. These include Pokémon Ruby,
+Sapphire and Emerald, Rockman EXE 4.5, the Boktai games and a few more. A time you set inside such
+a game is remembered in its `.sav`.
 
 The Boktai games also have a solar sensor. Strawberry gives it a sun level from 0 (dark) to 10
-(the in-game gauge fills). Change it with **=** and **-** while playing, or on the **SUN** row of
-the pause menu (LEFT/RIGHT). The level is remembered in the settings file (`sun_level`).
+(the in-game gauge fills). Change it with **=** and **-** while playing. Or use LEFT/RIGHT on the **SUN** row
+of the pause menu. The level is remembered in the settings file (`sun_level`).
 
 ## Where things are kept
 
 - Game saves: `<rom>.sav` beside the ROM (games with a clock add 16 bytes at the end for it).
-- Save states: eight slots per game, `<rom stem>.s1.state` … `.s8.state` beside the ROM, each
-  with its picture as `.s<N>.png` (deleted with the state). States from before v1.6.0 show CAN'T
-  LOAD (the state format changed); delete them from the save states screen.
+- Save states: eight slots per game, `<rom stem>.s1.state` … `.s8.state` beside the ROM. Each has
+  its picture as `.s<N>.png`, which is deleted with the state. States from before v1.6.0 show
+  CAN'T LOAD, because the state format changed. Delete them from the save states screen.
 - Settings: `%APPDATA%\strawberry\settings.toml` (Windows),
   `~/Library/Application Support/strawberry/settings.toml` (macOS),
   `~/.config/strawberry/settings.toml` (Linux). It's plain TOML and safe to edit.
 - Library index and title pictures: the user cache folder, `strawberry/`. Releases before the
-  name used `gba-advance/` for both; the first start moves those folders over.
+  name used `gba-advance/` for both. The first start moves those folders over.
 
 ## A real BIOS
 
-You don't need one. If you own a dump, point `GBA_BIOS` at it or choose *From file…* under
-*Settings › System program (BIOS)*. The built-in system functions include the BIOS sound driver,
-so titles whose music goes through it play without a dump (see `docs/library-compat.md` in the
-source repository).
+You don't need one. If you own a dump, point `GBA_BIOS` at it. Or choose *From file…* under
+*Settings › System program (BIOS)*. The built-in system functions include the BIOS sound driver.
+So titles whose music goes through it play without a dump. See `docs/library-compat.md` in the
+source repository.
