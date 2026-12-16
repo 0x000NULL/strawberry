@@ -55,7 +55,7 @@ through: RAM regions align them, the 8-bit SRAM/Flash bus uses the low bits to p
   by address and ignores the flag on a buffer hit; a miss uses the flag as usual.
 
 ## BIOS sound driver (bios/sound/)
-SWI 1Ah-1Eh, 28h, 29h and 2Ah plus the 36 SoundGetJumpList routines, written clean room from
+SWI 1Ah-1Eh, 28h, 29h and 2Ah plus the 36 SoundGetJumpList routines, written from
 GBATEK, the games' observed memory traffic and the published m4a structure layouts (no BIOS
 code). `area.rs` holds the work-area layout (`SoundInfo` header, twelve 0x40-byte channels at
 +0x50, two 0x630-byte PCM halves at +0x350: right for FIFO A, left for FIFO B), the channel status
