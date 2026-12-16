@@ -209,6 +209,12 @@ sensor gets its light from a 0-10 sun level.
 
 Still open: the three boot bugs listed in `docs/library-compat.md`.
 
+## How it's built
+
+Most of this code is written by an AI coding agent. I set the rules it works under and the
+documents it can use. I write some of the code myself and review the rest. I test the builds by
+hand and decide what ships.
+
 ## Licence
 
 MIT licensed (see `LICENSE`). The Fruit Basket and Strawberry names, marks and icons are not
